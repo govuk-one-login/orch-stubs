@@ -57,7 +57,7 @@ async function get(
 
   const { plaintext } = await compactDecrypt(requestObject, sisPrivateKey);
   const encodedJwt = new TextDecoder().decode(plaintext);
-
+  logger.info(`Test jwt: ${encodedJwt}`);
   const parts = encodedJwt.split(".");
   if (parts.length !== 3) {
     throw new CodedError(400, "Decrypted JWT is in invalid format");
